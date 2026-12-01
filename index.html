@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>내 폰 보안 점검</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <!-- first run: which phone -->
+    <section id="setup" class="setup" hidden>
+      <h1>내 폰 보안 점검</h1>
+      <p>통신사와 폰 종류를 고르면, 내 폰에 맞는 방법으로 안내해요.</p>
+      <h2>통신사</h2>
+      <div class="choices" id="carriers"></div>
+      <h2>폰 종류</h2>
+      <div class="choices" id="systems"></div>
+      <button id="btnBegin" class="primary" disabled>점검 시작</button>
+      <p class="fine">고른 내용과 점검 결과는 이 폰 안에만 저장됩니다. 어디로도 보내지 않아요.</p>
+    </section>
+
+    <section id="main" hidden>
+      <header class="top">
+        <h1>내 폰 보안 점검</h1>
+        <button id="btnPhone" class="chip"></button>
+      </header>
+
+      <div id="tabCheck" class="page">
+        <div class="scorecard">
+          <div class="ring" id="ring"><b id="score">0</b><span>점</span></div>
+          <div class="scoretext"><strong id="grade"></strong><p id="summary"></p></div>
+        </div>
+        <div id="nextWrap"><h2>먼저 할 것</h2><div id="next"></div></div>
+        <div id="groups"></div>
+        <p class="fine" id="foot"></p>
+      </div>
+
+      <div id="tabHelp" class="page" hidden>
+        <p class="lead">이미 일이 벌어졌다면, 위에서부터 순서대로 하세요.</p>
+        <div id="emergency"></div>
+      </div>
+
+      <nav class="tabs">
+        <button id="navCheck" class="on">✅ 점검</button>
+        <button id="navHelp">🚨 사고 났을 때</button>
+      </nav>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
